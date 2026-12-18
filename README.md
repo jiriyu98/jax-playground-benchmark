@@ -42,7 +42,8 @@ XLA_PYTHON_CLIENT_PREALLOCATE=false uv run --python 3.12 bench-hex --pmap --batc
 For example, set `CUDA_VISIBLE_DEVICES=0,1` before that command to use those two
 GPUs. Pmap requires equal per-GPU batch sizes, so a requested batch is rounded
 up to the next multiple of the GPU count. The output shows `requested/actual`
-batch size, and throughput uses the actual number of transitions.
+batch size and environments per device; throughput uses the actual number of
+transitions across all devices.
 
 Pmap is not guaranteed to be faster. This benchmark times one batched
 `env.step` per host call and includes dispatch overhead. At the same total

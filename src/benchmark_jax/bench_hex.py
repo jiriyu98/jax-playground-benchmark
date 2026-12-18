@@ -201,8 +201,8 @@ def main():
     )
     print()
     print(
-        f"{'batch req/actual':>16}  {'PGX env.step /s':>18}  {'pure env.step /s':>18}  "
-        f"{'pure / PGX':>12}"
+        f"{'batch req/actual':>16}  {'envs/device':>12}  "
+        f"{'PGX env.step /s':>18}  {'pure env.step /s':>18}  {'pure / PGX':>12}"
     )
 
     base_key = jax.random.PRNGKey(args.seed)
@@ -245,8 +245,8 @@ def main():
         pure_rate = actual_batch_size * args.iterations / elapsed["pure"]
         batch_label = f"{batch_size:,}/{actual_batch_size:,}"
         print(
-            f"{batch_label:>16}  {pgx_rate:16,.0f}  {pure_rate:18,.0f}  "
-            f"{pure_rate / pgx_rate:12.3f}x"
+            f"{batch_label:>16}  {per_device_batch:12,}  "
+            f"{pgx_rate:16,.0f}  {pure_rate:18,.0f}  {pure_rate / pgx_rate:12.3f}x"
         )
 
 
