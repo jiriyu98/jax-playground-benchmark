@@ -32,6 +32,18 @@ each batch size. Set `CUDA_VISIBLE_DEVICES` to the server's GPU index if the
 5090 is not GPU 0. The command requires `uv` to be installed; `uv` can download
 Python 3.12 if it is not already available.
 
+By default, `bench-hex` uses one JAX device. To shard each batch across all
+local GPUs visible to JAX, add `--pmap` and expose the GPUs you want to use:
+
+```sh
+XLA_PYTHON_CLIENT_PREALLOCATE=false uv run --python 3.12 bench-hex --pmap --batch-sizes 1,64,256,1024,8192 --iterations 100 --repeats 5
+```
+
+For example, set `CUDA_VISIBLE_DEVICES=0,1` before that command to use those two
+GPUs. Pmap requires equal per-GPU batch sizes, so a requested batch is rounded
+up to the next multiple of the GPU count. The output shows `requested/actual`
+batch size, and throughput uses the actual number of transitions.
+
 To select the CPU when a GPU is available:
 
 ```sh
@@ -117,10 +129,9 @@ size is 11, matching `pgx.Hex()`.
 
 Each timed call advances a batch of independent games by one action. This makes
 batch size explicit and is useful for comparing vectorized environment
-throughput. It does not measure complete-episode throughput, policy inference,
-or multi-device scaling.
-The current script places work on JAX's default device and does not shard a
-batch across multiple GPUs.
+throughput. It does not measure complete-episode throughput or policy
+inference. By default the script uses JAX's default device; pass `--pmap` to
+shard the batch across all local GPUs visible to JAX.
 
 ## Plain-language benchmark walkthrough
 
