@@ -44,6 +44,13 @@ GPUs. Pmap requires equal per-GPU batch sizes, so a requested batch is rounded
 up to the next multiple of the GPU count. The output shows `requested/actual`
 batch size, and throughput uses the actual number of transitions.
 
+Pmap is not guaranteed to be faster. This benchmark times one batched
+`env.step` per host call and includes dispatch overhead. At the same total
+batch size, pmap gives each GPU a smaller slice, and the extra multi-GPU
+dispatch cost can outweigh parallel execution. To compare aggregate scaling,
+keep the per-GPU batch size constant; for example, compare batch 8,192 on one
+GPU with batch 16,384 on two GPUs.
+
 To select the CPU when a GPU is available:
 
 ```sh
