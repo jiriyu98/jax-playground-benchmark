@@ -1,0 +1,8 @@
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+native/hex_cpu/target/
+benchmark_vcmi/
+heroes3/

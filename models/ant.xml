@@ -1,0 +1,70 @@
+<mujoco model="benchmark_ant">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.005" integrator="implicitfast" solver="CG" iterations="20"/>
+
+  <default>
+    <joint damping="0.5" armature="0.01" limited="true"/>
+    <geom condim="3" conaffinity="0" friction="1 0.005 0.0001" density="500"/>
+    <position ctrllimited="true" ctrlrange="-1.8 1.2" kp="100" kv="4"/>
+  </default>
+
+  <worldbody>
+    <light pos="0 0 2"/>
+    <geom name="floor" type="plane" conaffinity="1" size="0 0 0.1" rgba="0.8 0.8 0.8 1"/>
+    <body name="torso" pos="0 0 0.54">
+      <freejoint name="root"/>
+      <geom name="torso_geom" type="box" size="0.16 0.11 0.06"/>
+
+      <body name="front_left_upper" pos="0.12 0.08 0">
+        <joint name="front_left_hip" axis="0 1 0" range="-1.2 1.2"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.17" size="0.03"/>
+        <body name="front_left_lower" pos="0 0 -0.17">
+          <joint name="front_left_knee" axis="0 1 0" range="-1.8 0.4"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.17" size="0.025"/>
+          <geom name="front_left_foot" type="sphere" pos="0 0 -0.16" size="0.04"/>
+        </body>
+      </body>
+
+      <body name="front_right_upper" pos="0.12 -0.08 0">
+        <joint name="front_right_hip" axis="0 1 0" range="-1.2 1.2"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.17" size="0.03"/>
+        <body name="front_right_lower" pos="0 0 -0.17">
+          <joint name="front_right_knee" axis="0 1 0" range="-1.8 0.4"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.17" size="0.025"/>
+          <geom name="front_right_foot" type="sphere" pos="0 0 -0.16" size="0.04"/>
+        </body>
+      </body>
+
+      <body name="back_left_upper" pos="-0.12 0.08 0">
+        <joint name="back_left_hip" axis="0 1 0" range="-1.2 1.2"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.17" size="0.03"/>
+        <body name="back_left_lower" pos="0 0 -0.17">
+          <joint name="back_left_knee" axis="0 1 0" range="-1.8 0.4"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.17" size="0.025"/>
+          <geom name="back_left_foot" type="sphere" pos="0 0 -0.16" size="0.04"/>
+        </body>
+      </body>
+
+      <body name="back_right_upper" pos="-0.12 -0.08 0">
+        <joint name="back_right_hip" axis="0 1 0" range="-1.2 1.2"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.17" size="0.03"/>
+        <body name="back_right_lower" pos="0 0 -0.17">
+          <joint name="back_right_knee" axis="0 1 0" range="-1.8 0.4"/>
+          <geom type="capsule" fromto="0 0 0 0 0 -0.17" size="0.025"/>
+          <geom name="back_right_foot" type="sphere" pos="0 0 -0.16" size="0.04"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position joint="front_left_hip"/>
+    <position joint="front_left_knee"/>
+    <position joint="front_right_hip"/>
+    <position joint="front_right_knee"/>
+    <position joint="back_left_hip"/>
+    <position joint="back_left_knee"/>
+    <position joint="back_right_hip"/>
+    <position joint="back_right_knee"/>
+  </actuator>
+</mujoco>
